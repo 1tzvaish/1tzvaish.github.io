@@ -112,7 +112,7 @@
       if (en.isIntersecting) navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['about', 'work', 'experience', 'leadership', 'skills'].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+  ['about', 'work', 'research', 'experience', 'leadership', 'skills'].forEach((id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 
   /* ---------- smooth scroll (Lenis) ---------- */
   let lenis = null;
