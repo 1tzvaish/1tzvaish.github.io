@@ -367,12 +367,13 @@
 
   /* ---------- gallery: filters + lightbox ---------- */
   const shots = $$('.shot');
+  const albums = $$('.album');
   $$('.filters button').forEach((b) => b.addEventListener('click', () => {
     $$('.filters button').forEach((x) => x.classList.toggle('is-on', x === b));
     const f = b.dataset.filter;
-    shots.forEach((s) => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.cat !== f));
+    albums.forEach((a) => a.classList.toggle('is-hidden', f !== 'all' && a.dataset.cat !== f));
     if (hasGSAP) {
-      gsap.fromTo(shots.filter((s) => !s.classList.contains('is-hidden')), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, stagger: .03, ease: 'expo.out' });
+      gsap.fromTo(albums.filter((a) => !a.classList.contains('is-hidden')), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, stagger: .06, ease: 'expo.out' });
       ScrollTrigger.refresh();
     }
   }));
@@ -380,7 +381,7 @@
   if (lb) {
     const lbImg = $('img', lb), lbT = $('.lightbox__cap b', lb), lbD = $('.lightbox__cap span', lb);
     let idx = 0, lastFocus = null;
-    const visible = () => shots.filter((s) => !s.classList.contains('is-hidden'));
+    const visible = () => shots.filter((s) => !s.closest('.album').classList.contains('is-hidden'));
     const show = (i) => {
       const list = visible(); idx = (i + list.length) % list.length;
       const s = list[idx], img = $('img', s);
