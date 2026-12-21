@@ -365,6 +365,50 @@
     requestAnimationFrame(step);
   });
 
+  /* ---------- gallery: filters + lightbox ---------- */
+  const shots = $$('.shot');
+  $$('.filters button').forEach((b) => b.addEventListener('click', () => {
+    $$('.filters button').forEach((x) => x.classList.toggle('is-on', x === b));
+    const f = b.dataset.filter;
+    shots.forEach((s) => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.cat !== f));
+    if (hasGSAP) {
+      gsap.fromTo(shots.filter((s) => !s.classList.contains('is-hidden')), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, stagger: .03, ease: 'expo.out' });
+      ScrollTrigger.refresh();
+    }
+  }));
+  const lb = $('#lightbox');
+  if (lb) {
+    const lbImg = $('img', lb), lbT = $('.lightbox__cap b', lb), lbD = $('.lightbox__cap span', lb);
+    let idx = 0, lastFocus = null;
+    const visible = () => shots.filter((s) => !s.classList.contains('is-hidden'));
+    const show = (i) => {
+      const list = visible(); idx = (i + list.length) % list.length;
+      const s = list[idx], img = $('img', s);
+      lbImg.src = img.src; lbImg.alt = img.alt;
+      lbT.textContent = $('figcaption b', s).textContent; lbD.textContent = $('figcaption span', s).textContent;
+    };
+    const open = (s) => {
+      lastFocus = document.activeElement; show(visible().indexOf(s));
+      lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); if (lenis) lenis.stop();
+      $('.lightbox__close', lb).focus();
+    };
+    const close = () => {
+      lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); if (lenis) lenis.start();
+      if (lastFocus) lastFocus.focus();
+    };
+    shots.forEach((s) => $('button', s).addEventListener('click', () => open(s)));
+    $('.lightbox__close', lb).addEventListener('click', close);
+    $('.lightbox__prev', lb).addEventListener('click', () => show(idx - 1));
+    $('.lightbox__next', lb).addEventListener('click', () => show(idx + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    window.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+  }
+
   /* ---------- counters ---------- */
   const fmt = (el, v) => {
     const dec = parseInt(el.dataset.decimals || 0, 10);
