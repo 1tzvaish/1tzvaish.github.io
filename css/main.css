@@ -427,6 +427,12 @@ a.build:hover .build__arrow { color: var(--accent); transform: translate(3px, -3
 .edu__body h3 { font-size: 24px; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; margin: 8px 0 6px; }
 .edu__body p { color: var(--muted); font-size: 15px; line-height: 1.45; }
 .edu__big { position: absolute; right: -10px; top: 6px; font-size: 150px; font-weight: 600; letter-spacing: -.08em; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--line-2); pointer-events: none; }
+.edu__card:hover .edu__big { -webkit-text-stroke-color: rgba(255, 91, 46, .55); transform: translateY(-6px); }
+.edu__big { transition: -webkit-text-stroke-color .5s, transform .8s var(--ease); }
+.edu__card::after { content: ""; position: absolute; right: -80px; bottom: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 91, 46, .10), transparent 70%); pointer-events: none; transition: transform .8s var(--ease); }
+.edu__card:hover::after { transform: scale(1.3); }
+.edu__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.edu__tags span { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--fg-2); }
 .edu__score { position: absolute; top: 28px; right: 28px; text-align: right; }
 .edu__score b { display: block; font-size: 38px; font-weight: 500; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .edu__score small { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
